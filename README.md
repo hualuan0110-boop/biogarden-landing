@@ -1,7 +1,27 @@
 # BioGarden Landing Page — HTML tự viết, Cloudflare Pages, GitHub, Google Sheet
 
-Trang đích bán men vi sinh BioGarden từ TikTok Ads. 2 sản phẩm: **BIOCLEAR chủ lực**
-(làm sạch nước và đáy ao) và **BIOCONTROL** (nấm đồng tiền, tảo xanh).
+> **TRANG ĐÃ LÊN MẠNG:** https://biogarden-landing.pages.dev (đổi từ Worker
+> sang Pages ngày 2026-12-04, đã kiểm tra: đủ nội dung, đủ 10 ảnh).
+> **Giao diện v2 (2026-12-04):** thiết kế hiện đại — font Be Vietnam Pro, hero
+> nền xanh đậm, nút pill, thẻ bo tròn + bóng mềm, form dạng thẻ, FAQ accordion.
+> Nội dung, số liệu, form và Pixel giữ nguyên. Form sẽ chạy được sau khi làm
+> xong bước Google Sheet (Bước 3).
+> **Thêm BioDigest (2026-12-04):** trang có 3 sản phẩm; BioDigest trộn thức ăn
+> 5g/kg (phòng), 10g/kg (trị); ảnh gói cắt từ ảnh thật (đã cắt bỏ KLT: 500G).
+> **Giao diện v4 'flat editorial' (2026-12-04):** theo hướng Refero (Seed/Ease/
+> sweetgreen/Allbirds) — Playfair Display cho tiêu đề, Be Vietnam Pro cho nội
+> dung; nền canvas #FFFEFC, xanh đậm #0F3E17, keylime #E1F4DF; không gradient,
+> không bóng đổ; nút chính xanh đậm; số lượng chọn dạng pill.
+> **Giao diện v5 'Verge' (2026-12-04):** làm lại theo đúng 1 mẫu Verge trên
+> Scrolltide — nền kem #F5F2E9, xanh đậm #0C2B1A, lime acid #C8F542; chữ
+> BIOGARDEN khổng lồ, ảnh trại nuôi full-width bo tròn, mục cách nhau 64–112px,
+> khung trang rộng 1180px (hết tù túng); form trong thẻ xanh đậm, nút gửi lime;
+> nút nổi mobile chỉ còn 1 nút lime. KHÔNG bịa số liệu/testimonial (mẫu Verge
+> có mục đó nhưng trang chưa có bằng chứng thật).
+
+Trang đích bán men vi sinh BioGarden từ TikTok Ads. 3 sản phẩm: **BIOCLEAR chủ lực**
+(làm sạch nước và đáy ao), **BIOCONTROL** (nấm đồng tiền, tảo xanh) và **BIODIGEST**
+(trộn thức ăn, đường ruột/phân trắng).
 1 form đặt hàng duy nhất, dữ liệu về Google Sheet.
 
 ## Cấu trúc repo
@@ -16,11 +36,18 @@ Trang đích bán men vi sinh BioGarden từ TikTok Ads. 2 sản phẩm: **BIOCL
 
 ## Bước 1 — Đưa mã nguồn lên GitHub
 
+> Hướng dẫn chi tiết từng bước ở file `HUONG-DAN-UP-GITHUB.md` trong thư mục
+> này. Tóm tắt:
+
 1. Anh tạo tài khoản GitHub (nếu chưa có) tại github.com.
 2. Tạo repo mới tên `biogarden-landing`, chọn **Private**.
 3. Đưa toàn bộ thư mục này lên repo (kéo thả trên web GitHub, hoặc git push).
 
 ## Bước 2 — Đưa lên Cloudflare Pages
+
+> Hướng dẫn chi tiết từng bước ở file `HUONG-DAN-UP-CLOUDFLARE.md` trong thư
+> mục này (2 cách: kéo-thả trực tiếp — nhanh nhất, hoặc nối repo GitHub).
+> Tóm tắt:
 
 1. Anh tạo tài khoản Cloudflare (miễn phí) tại dash.cloudflare.com.
 2. Vào **Workers & Pages → Create → Pages → Connect to Git**, chọn repo `biogarden-landing`.

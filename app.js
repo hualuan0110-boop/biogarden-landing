@@ -5,7 +5,7 @@
   var CONFIG = {
     // TODO: dán URL Web App của Apps Script vào đây sau khi triển khai (xem README.md bước 3).
     // Ví dụ: 'https://script.google.com/macros/s/AKfyc.../exec'
-    APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbx33jg10KeeNFpfXvE2PtTbybxv-nkErNiCWE7S1rqc-pie_0qnHxkAnehJFVmdOzDgzA/exec'
+    APPS_SCRIPT_URL: 'TODO_DAT_URL_WEB_APP_O_DAY'
   };
 
   /* ---------- TikTok Pixel ---------- */
