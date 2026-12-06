@@ -18,20 +18,73 @@
 > khung trang rộng 1180px (hết tù túng); form trong thẻ xanh đậm, nút gửi lime;
 > nút nổi mobile chỉ còn 1 nút lime. KHÔNG bịa số liệu/testimonial (mẫu Verge
 > có mục đó nhưng trang chưa có bằng chứng thật).
+> **Tối ưu mobile v5.1 (2026-12-04):** sửa các lỗi khuất/mất trên điện thoại
+> (dòng tin cậy trên ảnh hero bị tràn, thanh trên tràn ở máy 320px, combo bị
+> bóp) + thêm menu hamburger, bấm thẻ sản phẩm thì tích sẵn vào form, tạm
+> tính tiền live, nút nổi tự ẩn khi đang xem mục đặt hàng, nút bấm có phản
+> hồi khi chạm.
+> **Giao diện v6 'Agrumi' (2026-12-04):** theo mẫu Agrumi trên Scrolltide —
+> nền trắng ấm #FFFEF8, xanh da trời #5FA8E8, vàng chanh #F7D54A, chữ serif
+> Playfair Display + Be Vietnam Pro; ảnh hero full-bleed với chữ BIOGARDEN
+> vàng nhạt cắt ở mép dưới; sản phẩm trình bày dạng 'luồng' một sản phẩm
+> một màn, ảnh gói trong bong bóng trời xanh, số thứ tự serif lớn; nút đen
+> có vòng tròn vàng; footer xanh với chữ BIOGARDEN cắt mép. KHÔNG bịa
+> '4.9★ / 12.000 ao' như mẫu có (chưa có số thật). Thao tác thông minh v5.1
+> giữ nguyên.
+> **Giao diện v7 'Agrumi + UPDRAFT' (2026-12-05):** giữ hệ Agrumi, đổi khu
+> vực sản phẩm thành 3 khung dọc song hành (3 panel cao bằng nhau, bong
+> bóng ở trên, giá + nút đặt căn đều ở đáy panel); sửa nút CTA thành flex
+> để mũi tên trong vòng tròn vàng luôn căn giữa dọc dù chữ xuống dòng.
+> **Giao diện v8 (2026-12-06):** theo bản chỉ đạo marketing V8 — BioClear
+> chủ lực (65–70%), BioControl bổ trợ (30–35%), KHÔNG đưa BioDigest/
+> BioConvert vào chiến dịch này. 10 mục: hero mới, chọn tình trạng ao
+> (tương tác), nỗi lo đáy ao, BioClear (thẻ thành phần/mật độ), bằng chứng
+> (gallery bấm phóng to), câu hỏi thường quan tâm (thay cho review giả —
+> chưa có phản hồi thật), BioControl, giá + combo 2 sản phẩm, FAQ 12 câu,
+> form có mã đơn. Hệ màu mới: trắng, xanh lá CTA, xanh dương, xanh đậm.
+> Ảnh WebP (nhẹ hơn 53%). Pixel + tawk.to chỉ tải khi đã điền ID thật
+> trong app.js CONFIG (không còn mã giả trong trang); chưa có ID thì nút
+> Chat mở panel dự phòng (Zalo/gọi/chọn chủ đề). Sheet mới 14 cột, có mã
+> đơn + trạng thái 'Mới nhận', chống ghi trùng.
+> **Ô liên hệ 1 dòng (2026-12-06):** form chỉ còn 1 ô nhập cho họ tên + số
+> điện thoại — khách gõ 1 dòng 1 lần (ví dụ: Nguyễn Văn A 0912345678), trang
+> tự tách tên/SĐT/tỉnh/địa chỉ và hiện dòng xem trước để khách kiểm tra;
+> tỉnh/thành + địa chỉ thu gọn sau nút "Thêm…" (không bắt buộc), vì bên em
+> gọi xác nhận rồi hỏi sau cũng được.
+> **Mục đặt hàng dạng +/− (2026-12-06):** bỏ ô ghi chú (tình trạng ao khách
+> chọn ở mục 02 vẫn tự ghi vào Sheet để bên em thấy); chọn sản phẩm bằng nút
+> +/− từng dòng (BioClear, BioControl), tổng COD cập nhật theo thời gian
+> thực, tối đa 20 gói/dòng; tick "Tôi chỉ cần tư vấn" thì khóa bộ đếm.
+> **Sửa câu chữ + mobile (2026-12-06):** bỏ hết câu "chưa có/chưa ghi rõ/
+> đang cập nhật" — viết lại tự tin, hướng khách gọi tư vấn; popup chat đưa
+> Zalo lên đầu, cuộn được trên màn hình nhỏ; sửa lỗi ô số lượng bị vỡ trên
+> điện thoại (do CSS ô nhập đè lên), khóa cuộn ngang trang.
+> **Bản ngắn gọn + neo giá (2026-12-06):** trang rút từ 10 mục còn 7 mục —
+> bỏ mục nỗi lo, gallery bằng chứng và mục câu hỏi thường quan tâm (trùng
+> FAQ); thẻ tình trạng ao bỏ ảnh, chỉ còn chữ; trang chỉ còn 3 ảnh có ý
+> nghĩa (ảnh trại, gói BioClear, gói BioControl). Neo giá: giá gốc
+> 180.000đ/gói, giá dùng thử 90.000đ/gói (combo 360.000đ → 180.000đ); tổng
+> tiền trong form hiện cả giá gốc và số tiền tiết kiệm. Nút chat nổi xanh
+> đổi thành nút Zalo nổi (xanh dương, có chữ "Zalo", bấm là mở
+> zalo.me/0949086952), luôn hiện ngoài giao diện.
+> **Bỏ câu ủ + tên công ty (2026-12-06):** bỏ hẳn câu hỏi "Có cần ủ trước
+> khi sử dụng không?" trong FAQ (giờ FAQ còn 11 câu); tên công ty trong
+> chân trang đổi thành "BIOGARDEN BY ASIA" theo chỉ đạo của anh.
 
-Trang đích bán men vi sinh BioGarden từ TikTok Ads. 3 sản phẩm: **BIOCLEAR chủ lực**
-(làm sạch nước và đáy ao), **BIOCONTROL** (nấm đồng tiền, tảo xanh) và **BIODIGEST**
-(trộn thức ăn, đường ruột/phân trắng).
-1 form đặt hàng duy nhất, dữ liệu về Google Sheet.
+Trang đích bán men vi sinh BioGarden từ TikTok Ads. V8 chỉ có 2 sản phẩm:
+**BIOCLEAR chủ lực** (làm sạch nước và đáy ao, 65–70% nội dung) và **BIOCONTROL**
+bổ trợ (nấm đồng tiền, tảo xanh). BioDigest và BioConvert KHÔNG đưa vào
+chiến dịch V8.
+1 form đặt hàng duy nhất, dữ liệu về Google Sheet (14 cột, có mã đơn + trạng thái).
 
 ## Cấu trúc repo
 
 | File | Vai trò |
 |---|---|
-| `index.html` | Toàn bộ nội dung trang (9 mục theo brief Giai đoạn 1) |
-| `styles.css` | Giao diện mobile-first, xanh lá + trắng |
-| `app.js` | Gửi form về Apps Script, TikTok Pixel, UTM |
-| `apps-script.gs` | Code Google Apps Script: nhận form, ghi vào Sheet, gửi email |
+| `index.html` | Toàn bộ nội dung trang (7 mục, ngắn gọn — neo giá 180k, dùng thử 90k) |
+| `styles.css` | Giao diện mobile-first: trắng, xanh lá CTA, xanh dương, xanh đậm, Playfair + Be Vietnam Pro |
+| `app.js` | Gửi form về Apps Script (mã đơn, chống trùng), TikTok Pixel + tawk.to (chỉ tải khi có ID thật), UTM, chọn tình trạng ao, chat, lightbox |
+| `apps-script.gs` | Code Google Apps Script: nhận form, ghi vào Sheet 14 cột (mã đơn, địa chỉ, giá, ship, tổng, trạng thái 'Mới nhận'), chống ghi trùng, gửi email |
 | `images/biocontrol-250g.jpg` | Ảnh gói BioControl thật, in đúng KLT: 250G |
 
 ## Bước 1 — Đưa mã nguồn lên GitHub
@@ -71,20 +124,32 @@ Trang đích bán men vi sinh BioGarden từ TikTok Ads. 3 sản phẩm: **BIOCL
    - Who has access: **Anyone**
    Bấm **Deploy**, copy URL Web App.
 5. Mở `app.js`, dán URL đó vào `APPS_SCRIPT_URL` (thay dòng TODO).
-6. Mở `index.html`, thay `YOUR_TIKTOK_PIXEL_ID` bằng Pixel ID thật
-   (lấy trong TikTok Ads Manager → Tools → Events Manager).
-7. Push code lên GitHub, Cloudflare tự deploy lại.
-8. Gửi thử 1 form trên trang thật, kiểm tra: dòng mới có trong Sheet không,
-   email thông báo có về không, TikTok Pixel Helper có thấy sự kiện SubmitForm không.
+6. Mở `app.js`, điền `TIKTOK_PIXEL_ID` trong phần CONFIG bằng Pixel ID thật
+   (lấy trong TikTok Ads Manager → Tools → Events Manager). Để trống thì
+   Pixel không tải, form vẫn chạy bình thường.
+7. (Chat trực tuyến) Muốn bật live chat tawk.to: tạo tài khoản tawk.to, tạo
+   property, rồi điền `TAWK_PROPERTY_ID` trong CONFIG của `app.js`. Chưa điền
+   thì nút Chat mở panel dự phòng (Zalo/gọi điện/chọn chủ đề tư vấn).
+8. Push code lên GitHub, Cloudflare tự deploy lại.
+9. Gửi thử 1 form trên trang thật, kiểm tra: dòng mới có trong Sheet không
+   (đủ 14 cột, có mã đơn + trạng thái 'Mới nhận'), email thông báo có về
+   không, TikTok Pixel Helper có thấy sự kiện SubmitForm không.
 
 ## Sự kiện TikTok Pixel trên trang
 
 | Sự kiện | Khi nào bắn |
 |---|---|
-| PageView | Mở trang (mã Pixel tự bắn) |
+| PageView | Mở trang (mã Pixel tự bắn, chỉ khi có Pixel ID thật) |
 | ViewContent | Mở trang, đã xem nội dung sản phẩm |
+| SelectProblem | Bấm chọn 1 tình trạng ao |
+| ClickOrder | Bấm nút đặt hàng ở bất kỳ đâu |
+| ClickProductBioClear | Bấm nút đặt BioClear |
+| ClickProductBioControl | Bấm nút đặt BioControl |
+| FormStart | Khách bắt đầu điền form (1 lần) |
 | Contact | Bấm nút Gọi hoặc Zalo |
-| SubmitForm | Gửi form thành công — chỉ đếm 1 lần |
+| ClickLiveChat | Bấm nút Chat |
+| ChatStarted | Khách bắt đầu chat thật (chỉ khi tawk.to đã nối) |
+| SubmitForm + FormSubmitSuccess | Gửi form thành công, Sheet đã nhận — chỉ đếm 1 lần |
 
 Không có sự kiện Purchase trên trang: trạng thái "đã chốt đơn / đã giao thành công"
 cập nhật trong Sheet theo dõi đơn, Pixel không biết được hàng đã giao hay chưa.
@@ -92,16 +157,18 @@ cập nhật trong Sheet theo dõi đơn, Pixel không biết được hàng đ�
 ## UTM
 
 Link quảng cáo TikTok gắn UTM đầy đủ, ví dụ:
-`https://biogarden-landing.pages.dev/?utm_source=tiktok&utm_medium=cpc&utm_campaign=bioclear-test1&utm_content=video-hook-a`
-UTM được lưu cùng mỗi dòng đơn trong Sheet để biết video nào mang đơn về.
+`https://biogarden-landing.pages.dev/?utm_source=tiktok&utm_medium=cpc&utm_campaign=bioclear-test1&utm_content=video-hook-a&utm_term=ao-duc`
+UTM (cả utm_term) được lưu cùng mỗi dòng đơn trong Sheet để biết video nào mang đơn về.
 
 ## TODO — chưa được ghi số/chữ chốt vào trang
 
-- [x] **Liều dùng — ĐÃ CHỐT 2026-12-04:** cả 2 sản phẩm đều 1 gói 250g cho
-      3.000–5.000m³ (ao đang vận hành), theo lời anh + poster chính hãng của công
-      ty (cả 2 poster đều ghi số này). Lưu ý: số này khác xác nhận 28/11
-      (BioControl 1 gói/3.000m³) và nhãn (2.000–3.000m³). Nhãn còn ghi xử lý lần
-      đầu 1 gói cho 1.000–1.500m³ — đã ghi vào bảng kỹ thuật.
+- [ ] **Liều dùng — CHƯA CHỐT (V8, bản chỉ đạo phần I):** trang V8 vẫn ghi
+      1 gói 250g cho 3.000–5.000m³ (ao đang vận hành) theo poster chính hãng.
+      Đã kiểm tra lại file v7: liều vận hành thống nhất 3.000–5.000m³ ở mọi
+      khu vực (không có mâu thuẫn nội bộ); số 1.000–1.500m³ chỉ là liều xử lý
+      lần đầu theo nhãn, đã ghi rõ. Vấn đề thật là poster (3.000–5.000m³) khác
+      xác nhận của công ty ngày 28/11 (BioControl 1 gói/3.000m³) và nhãn
+      (2.000–3.000m³) — cần anh hỏi lại công ty rồi sửa trang nếu cần.
 - [x] **Ảnh gói BioClear 250g đúng — ĐÃ XONG:** cắt gói từ poster chính hãng
       `bioclear.jpg`, in đúng KLT: 250G (`images/bioclear-pack-250g.jpg`).
       Ảnh `bioclear_truoc.jpg` in KLT: 500G nên không dùng.
@@ -124,8 +191,14 @@ UTM được lưu cùng mỗi dòng đơn trong Sheet để biết video nào ma
 
 - [ ] Mở trang trên điện thoại thật: chữ to, nút bấm được, không vỡ bố cục.
 - [ ] Tốc độ mở trang dưới 3 giây trên 4G.
-- [ ] Gửi thử form: dòng mới về Sheet, email về, popup cảm ơn hiện.
+- [ ] Gửi thử form: dòng mới về Sheet (đủ 14 cột, có mã đơn + trạng thái
+      'Mới nhận'), email về, popup cảm ơn hiện mã đơn.
 - [ ] TikTok Pixel Helper thấy đủ PageView, ViewContent, SubmitForm (gửi form thử).
-- [ ] Bấm nút Gọi và Zalo: mở đúng số 0949 086 952.
+- [ ] Bấm nút Gọi và Zalo: mở đúng số 0949 086 952. Bấm nút Chat: mở panel
+      dự phòng (chưa có tawk.to) hoặc cửa sổ tawk.to (đã nối).
+- [ ] Chọn tình trạng ao: thẻ đổi trạng thái, hiện hướng quản lý, bấm nút tư
+      vấn thì ghi chú trong form có tình trạng đã chọn.
+- [ ] Gallery: bấm ảnh thì phóng to, đóng được.
 - [ ] Kiểm tra từng con số trên trang: 250g, 90.000đ, 3.000–5.000m³,
-      Bacillus 10^9 CFU/g, hotline 0949 086 952.
+      Bacillus 10^9 CFU/g, hotline 0949 086 952. Trang không còn BioDigest
+      hay BioConvert.
