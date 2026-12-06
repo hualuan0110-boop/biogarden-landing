@@ -89,6 +89,9 @@
 > hero, thanh sticky và tổng tiền form. Các file ảnh gói cắt sẵn
 > (bioclear/biocontrol/bioconvert-pack-250g) vẫn nằm trong images/ làm
 > tư liệu, trang không dùng tới.
+> **Đổi thứ tự mục (2026-12-06):** vùng đặt hàng chuyển lên ngay dưới mục
+> "Một hệ giải pháp, ba mắt xích" (thứ tự mới: hero vòng xoay → hệ giải
+> pháp → form đặt hàng → tình trạng ao → FAQ).
 
 Trang đích bán men vi sinh BioGarden từ TikTok Ads. V8 chỉ có 2 sản phẩm:
 **BIOCLEAR chủ lực** (làm sạch nước và đáy ao, 65–70% nội dung) và **BIOCONTROL**
