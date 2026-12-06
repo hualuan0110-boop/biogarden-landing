@@ -23,6 +23,7 @@ var PRICE_ANCHOR = 180000; // giá gốc neo — giá dùng thử là PRICE_PER_
 var PRICE_MAP = {
   'BioClear': 90000,
   'BioControl': 90000,
+  'BioConvert': 90000,
   'Combo BioClear + BioControl': 180000,
   'Tư vấn': 0
 };
@@ -116,6 +117,7 @@ document.addEventListener('click', function (ev) {
       if (n === 'click-order') ttqTrack('ClickOrder', { content_name: 'order' });
       else if (n === 'click-product-bioclear') ttqTrack('ClickProductBioClear', { content_name: 'BioClear' });
       else if (n === 'click-product-biocontrol') ttqTrack('ClickProductBioControl', { content_name: 'BioControl' });
+      else if (n === 'click-product-bioconvert') ttqTrack('ClickProductBioConvert', { content_name: 'BioConvert' });
       else if (n === 'click-live-chat') ttqTrack('ClickLiveChat');
     });
   }
@@ -367,12 +369,13 @@ function makeOrderCode() {
 }
 
 var MAX_QTY = 20;
+var QTY_IDS = { 'BioClear': 'qty-bioclear', 'BioControl': 'qty-biocontrol', 'BioConvert': 'qty-bioconvert' };
 function getQty(product) {
-  var el = document.getElementById(product === 'BioClear' ? 'qty-bioclear' : 'qty-biocontrol');
+  var el = document.getElementById(QTY_IDS[product]);
   return el ? parseInt(el.value, 10) || 0 : 0;
 }
 function setQty(product, n) {
-  var el = document.getElementById(product === 'BioClear' ? 'qty-bioclear' : 'qty-biocontrol');
+  var el = document.getElementById(QTY_IDS[product]);
   if (!el) return;
   el.value = String(Math.max(0, Math.min(MAX_QTY, n)));
 }
@@ -380,7 +383,7 @@ function calcOrder() {
   if (form.consult.checked) return { product: 'Tư vấn', quantity: 0, unit: 0, total: 0, anchor: 0, save: 0, kind: 'consult', count: 0 };
   var parts = [];
   var count = 0;
-  ['BioClear', 'BioControl'].forEach(function (p) {
+  ['BioClear', 'BioControl', 'BioConvert'].forEach(function (p) {
     var q = getQty(p);
     if (q > 0) { parts.push(p + ' x' + q); count += q; }
   });
@@ -429,7 +432,7 @@ consultBox.addEventListener('change', function () { applyConsultState(); updateT
 document.querySelectorAll('[data-product]').forEach(function (el) {
   el.addEventListener('click', function () {
     var v = el.getAttribute('data-product');
-    if (v === 'BioClear' || v === 'BioControl') {
+    if (v === 'BioClear' || v === 'BioControl' || v === 'BioConvert') {
       consultBox.checked = false;
       applyConsultState();
       if (getQty(v) === 0) setQty(v, 1);
@@ -445,6 +448,17 @@ document.querySelectorAll('[data-product]').forEach(function (el) {
     updateTotal();
   });
 });
+
+/* ---------- Hiện dần khi cuộn tới (hiệu ứng động) ---------- */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
 
 /* FormStart: bắn 1 lần khi khách bắt đầu điền form */
 form.addEventListener('focusin', function () { ttqTrack('FormStart'); }, { once: true });
@@ -545,24 +559,128 @@ document.addEventListener('keydown', function (ev) {
   }
 });
 
-/* ---------- Phóng to ảnh (gallery) ---------- */
+/* ---------- Phóng to ảnh (bấm poster trong vòng xoay để xem rõ) ---------- */
 var lightbox = document.getElementById('lightbox');
 var lightboxImg = document.getElementById('lightbox-img');
 var lightboxCaption = document.getElementById('lightbox-caption');
-document.querySelectorAll('.gallery-item').forEach(function (fig) {
-  fig.addEventListener('click', function () {
-    var img = fig.querySelector('img');
-    var cap = fig.querySelector('figcaption');
-    lightboxImg.src = img.currentSrc || img.src;
-    lightboxImg.alt = img.alt || '';
-    lightboxCaption.textContent = cap ? cap.textContent : '';
-    lightbox.hidden = false;
-  });
-});
+function openLightbox(src, alt, cap) {
+  lightboxImg.src = src;
+  lightboxImg.alt = alt || '';
+  lightboxCaption.textContent = cap || '';
+  lightbox.hidden = false;
+}
 document.getElementById('lightbox-close').addEventListener('click', function () { lightbox.hidden = true; });
 lightbox.addEventListener('click', function (ev) {
   if (ev.target === this) lightbox.hidden = true;
 });
+
+/* ---------- Vòng xoay 3D: 3 poster trên một vòng tròn ---------- */
+var carousel = document.getElementById('carousel');
+var ring = document.getElementById('carousel-ring');
+var carouselCaption = document.getElementById('carousel-caption');
+var carouselDots = Array.prototype.slice.call(document.querySelectorAll('#carousel-dots button'));
+var CAROUSEL_CAPTIONS = [
+  'BioClear — Làm sạch nước và đáy ao · 90.000đ/gói',
+  'BioControl — Nấm đồng tiền, tảo xanh · 90.000đ/gói',
+  'BioConvert — Xử lý màu nước · 90.000đ/gói'
+];
+var carouselRot = 0; /* độ, giảm 120 mỗi lần sang sản phẩm sau */
+var carouselTimer = null;
+var carouselPaused = false;
+
+function carouselIndex() {
+  return (((-Math.round(carouselRot / 120)) % 3) + 3) % 3;
+}
+function carouselApply() {
+  ring.classList.remove('dragging');
+  ring.style.transform = 'rotateY(' + carouselRot + 'deg)';
+  var idx = carouselIndex();
+  carouselDots.forEach(function (d, j) {
+    d.classList.toggle('active', j === idx);
+    d.setAttribute('aria-selected', String(j === idx));
+  });
+  if (carouselCaption) carouselCaption.textContent = CAROUSEL_CAPTIONS[idx];
+  carouselResetAuto();
+}
+function carouselGoTo(i) {
+  var cur = Math.round(carouselRot / 120);
+  var target = -i;
+  var delta = ((target - cur) % 3 + 3) % 3;
+  if (delta === 2) delta = -1;
+  carouselRot = (cur + delta) * 120;
+  carouselApply();
+}
+function carouselNext() { carouselRot -= 120; carouselApply(); }
+function carouselPrev() { carouselRot += 120; carouselApply(); }
+function carouselResetAuto() {
+  if (carouselTimer) clearInterval(carouselTimer);
+  if (carouselPaused) return;
+  carouselTimer = setInterval(function () { carouselRot -= 120; carouselApply(); }, 5000);
+}
+document.getElementById('carousel-next').addEventListener('click', carouselNext);
+document.getElementById('carousel-prev').addEventListener('click', carouselPrev);
+carouselDots.forEach(function (d, j) {
+  d.addEventListener('click', function () { carouselGoTo(j); });
+});
+/* Vuốt / kéo để xoay vòng */
+var dragStartX = null, dragBaseRot = 0, dragMoved = false, suppressClick = false;
+ring.addEventListener('pointerdown', function (ev) {
+  dragStartX = ev.clientX;
+  dragBaseRot = carouselRot;
+  dragMoved = false;
+  carouselPaused = true;
+  if (carouselTimer) clearInterval(carouselTimer);
+  ring.classList.add('dragging');
+  try { ring.setPointerCapture(ev.pointerId); } catch (e) { /* bỏ qua */ }
+});
+ring.addEventListener('pointermove', function (ev) {
+  if (dragStartX === null) return;
+  var dx = ev.clientX - dragStartX;
+  if (Math.abs(dx) > 8) dragMoved = true;
+  carouselRot = dragBaseRot + dx * 0.5;
+  ring.style.transform = 'rotateY(' + carouselRot + 'deg)';
+});
+function carouselEndDrag() {
+  if (dragStartX === null) return;
+  dragStartX = null;
+  if (dragMoved) suppressClick = true;
+  carouselRot = Math.round(carouselRot / 120) * 120;
+  carouselPaused = false;
+  carouselApply();
+}
+ring.addEventListener('pointerup', carouselEndDrag);
+ring.addEventListener('pointercancel', carouselEndDrag);
+ring.addEventListener('mouseenter', function () {
+  carouselPaused = true;
+  if (carouselTimer) clearInterval(carouselTimer);
+});
+ring.addEventListener('mouseleave', function () {
+  carouselPaused = false;
+  carouselResetAuto();
+});
+/* Bấm vào ảnh: ảnh đang ở giữa thì phóng to xem rõ, ảnh bên thì xoay tới */
+document.querySelectorAll('.carousel-slide').forEach(function (slide) {
+  slide.addEventListener('click', function () {
+    if (suppressClick) { suppressClick = false; return; }
+    var i = parseInt(slide.getAttribute('data-index'), 10);
+    if (i === carouselIndex()) {
+      var img = slide.querySelector('img');
+      openLightbox(img.currentSrc || img.src, img.alt || '', CAROUSEL_CAPTIONS[i]);
+    } else {
+      carouselGoTo(i);
+    }
+  });
+});
+/* Link chân trang -> cuộn tới vòng xoay và xoay tới đúng sản phẩm */
+document.querySelectorAll('[data-goto-slide]').forEach(function (el) {
+  el.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    var i = parseInt(el.getAttribute('data-goto-slide'), 10);
+    carousel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    carouselGoTo(i);
+  });
+});
+carouselResetAuto();
 
 /* ---------- Menu mobile ---------- */
 var menuBtn = document.getElementById('menu-btn');

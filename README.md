@@ -70,6 +70,25 @@
 > **Bỏ câu ủ + tên công ty (2026-12-06):** bỏ hẳn câu hỏi "Có cần ủ trước
 > khi sử dụng không?" trong FAQ (giờ FAQ còn 11 câu); tên công ty trong
 > chân trang đổi thành "BIOGARDEN BY ASIA" theo chỉ đạo của anh.
+> **Thiết kế lại Premium Bio v10 (2026-12-06):** theo phong cách trang
+> tham khảo (nước hoa cao cấp) — nền ngà, chữ serif lớn, sản phẩm nổi trên
+> nền sáng, chuyển động: gói sản phẩm trôi nhẹ (float), hào quang vàng
+> nhịp sau gói hero, ảnh nền trại zoom chậm (ken-burns), các mục hiện dần
+> khi cuộn tới, nút bấm nhấc lên khi rê chuột. Màu: ngà + xanh đậm + vàng
+> gold + xanh nước. Thêm BioConvert thành sản phẩm thứ 3 (gói cắt từ poster
+> anh gửi, in đúng KLT: 250G) — trang giờ có 3 sản phẩm BioClear (chủ lực),
+> BioControl, BioConvert; mục đặt hàng có 3 dòng +/−; bảng thông số thêm
+> liều BioConvert 3.000–5.000m³. BioDigest vẫn chưa đưa vào.
+> **Vòng xoay 3D v11 (2026-12-06):** bỏ mục giá, mục BioClear chi tiết, bảng
+> thông số và mục Bộ ba (3 thẻ sản phẩm) — đập vào mắt đầu tiên là vòng xoay
+> 3D với 3 poster gốc đầy đủ (BioClear, BioControl, BioConvert, 900px).
+> Vuốt/kéo để xoay vòng tròn, tự xoay sau 5 giây, bấm mũi tên/chấm để
+> chuyển, bấm vào ảnh giữa để phóng to xem rõ. Nền hero xanh đậm + ảnh trại
+> mờ + zoom chậm. Thêm mục "Hệ giải pháp toàn diện" (3 mắt xích: dọn nền,
+> kiểm soát, ổn định màu nước). Giá neo 180k→90k chỉ còn ở dòng giá trong
+> hero, thanh sticky và tổng tiền form. Các file ảnh gói cắt sẵn
+> (bioclear/biocontrol/bioconvert-pack-250g) vẫn nằm trong images/ làm
+> tư liệu, trang không dùng tới.
 
 Trang đích bán men vi sinh BioGarden từ TikTok Ads. V8 chỉ có 2 sản phẩm:
 **BIOCLEAR chủ lực** (làm sạch nước và đáy ao, 65–70% nội dung) và **BIOCONTROL**
@@ -81,7 +100,7 @@ chiến dịch V8.
 
 | File | Vai trò |
 |---|---|
-| `index.html` | Toàn bộ nội dung trang (7 mục, ngắn gọn — neo giá 180k, dùng thử 90k) |
+| `index.html` | Toàn bộ nội dung trang (5 mục, vòng xoay 3D — 3 poster gốc, hệ giải pháp toàn diện) |
 | `styles.css` | Giao diện mobile-first: trắng, xanh lá CTA, xanh dương, xanh đậm, Playfair + Be Vietnam Pro |
 | `app.js` | Gửi form về Apps Script (mã đơn, chống trùng), TikTok Pixel + tawk.to (chỉ tải khi có ID thật), UTM, chọn tình trạng ao, chat, lightbox |
 | `apps-script.gs` | Code Google Apps Script: nhận form, ghi vào Sheet 14 cột (mã đơn, địa chỉ, giá, ship, tổng, trạng thái 'Mới nhận'), chống ghi trùng, gửi email |
