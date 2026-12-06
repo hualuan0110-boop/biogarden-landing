@@ -3,325 +3,467 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BioClear làm sạch nước, đáy ao tôm – 90.000đ/gói</title>
-<meta name="description" content="BioClear men vi sinh Bacillus 10^9 CFU/g làm sạch nước và đáy ao tôm. Giá dùng thử 90.000đ/gói 250g, miễn ship, nhận hàng mới trả tiền. BioControl trị nấm đồng tiền.">
-<meta property="og:title" content="BioClear – Làm sạch nước và đáy ao tôm">
-<meta property="og:description" content="Giá dùng thử 90.000đ/gói 250g, miễn phí vận chuyển, nhận hàng mới trả tiền.">
+<title>BioClear làm sạch nước, đáy ao tôm – 90.000đ/gói | BioGarden</title>
+<meta name="description" content="BioClear – men vi sinh hỗ trợ làm sạch nước và đáy ao nuôi tôm. Giá dùng thử 90.000đ/gói 250g, miễn phí vận chuyển, nhận hàng kiểm tra rồi mới trả tiền (COD).">
+<meta property="og:title" content="BioClear làm sạch nước, đáy ao tôm – 90.000đ/gói | BioGarden">
+<meta property="og:description" content="Men vi sinh hỗ trợ làm sạch nước và đáy ao nuôi. Giá dùng thử 90.000đ/gói 250g, miễn phí vận chuyển, COD.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="images/biocontrol-250g.jpg">
+<meta property="og:image" content="images/bioclear-pack-250g.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<!-- TikTok Pixel: thay YOUR_TIKTOK_PIXEL_ID bằng Pixel ID thật trong TikTok Ads Manager (xem README.md) -->
-<script>
-!function (w, d, t) {
-  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,i);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,n);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js",o=Math.floor(new Date().getTime()/60000);n&&n.indexOf("sdkid")>-1||(i=i+"?sdkid="+e+"&lib="+t);var a=d.createElement("script");a.type="text/javascript",a.async=!0,a.src=i+"?sdkid="+e+"&lib="+t;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(a,s)};
-  ttq.load('YOUR_TIKTOK_PIXEL_ID');
-  ttq.page();
-}(window, document, 'ttq');
-</script>
+<!-- TikTok Pixel + Live Chat (tawk.to): KHÔNG còn mã giả trong trang.
+     Cả hai chỉ được tải khi đã điền ID thật trong app.js (CONFIG).
+     Chưa có ID thật thì trang chạy bình thường, không tải script nào. -->
 </head>
 <body>
 
 <header class="topbar">
-  <div class="topbar-inner">
-    <span class="logo">BIOGARDEN<span class="logo-dot"></span></span>
-    <nav class="topnav">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="#top">BioGarden</a>
+    <nav class="topnav" aria-label="Điều hướng chính">
       <a href="#san-pham">Sản phẩm</a>
-      <a href="#dat-hang">Bảng giá</a>
-      <a href="#faq">Câu hỏi thường gặp</a>
+      <a href="#gia">Giá dùng thử</a>
+      <a href="#faq">Câu hỏi</a>
       <a href="#order-form">Đặt hàng</a>
     </nav>
-    <a class="topbar-call" href="tel:0949086952" data-event="contact">Gọi 0949 086 952</a>
+    <div class="topbar-actions">
+      <a class="btn-call topbar-call" href="tel:0949086952" data-event="contact">Gọi 0949 086 952</a>
+      <a class="topbar-order" href="#order-form" data-track="click-order">Đặt hàng</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+    </div>
   </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu di động">
+    <a href="#san-pham">Sản phẩm</a>
+    <a href="#gia">Giá dùng thử</a>
+    <a href="#faq">Câu hỏi</a>
+    <a href="#order-form">Đặt hàng</a>
+    <a href="tel:0949086952" data-event="contact">Gọi 0949 086 952</a>
+    <a href="https://zalo.me/0949086952" target="_blank" rel="noopener" data-event="contact">Chat Zalo</a>
+    <button type="button" data-chat data-track="click-live-chat">Chat với tư vấn viên</button>
+  </nav>
 </header>
 
-<!-- 1. HERO -->
-<section class="hero" id="hero">
-  <p class="eyebrow">Men vi sinh thủy sản &bull; BioGarden</p>
-  <div class="hero-head">
-    <h1>BIOGARDEN</h1>
-    <div class="hero-intro">
-      <span class="acid-pill">[ Men vi sinh cho tôm ]</span>
-      <p>Ao sạch hơn, tôm khỏe hơn, ít bệnh hơn.</p>
+<main id="top">
+
+<!-- SECTION 01 — HERO -->
+<section class="hero">
+  <div class="hero-photo">
+    <picture>
+      <source srcset="images/trang-trai-aerial.webp" type="image/webp">
+      <img src="images/trang-trai-aerial.jpg" alt="Trại nuôi tôm ao lót bạt, quạt nước" fetchpriority="high">
+    </picture>
+    <p class="hero-tag">● Men vi sinh cho tôm · 2026</p>
+    <p class="hero-word" aria-hidden="true">BIOGARDEN</p>
+  </div>
+  <div class="wrap hero-body">
+    <p class="eyebrow">Men vi sinh thủy sản · BioGarden</p>
+    <h1>Nước và đáy ao khó ổn định? Chủ động quản lý hệ vi sinh cùng <em>BioClear</em></h1>
+    <p class="hero-sub">BioClear – vi sinh hỗ trợ làm sạch nước và đáy ao nuôi, giúp người nuôi chủ động hơn trong quản lý môi trường ao.</p>
+    <div class="hero-offer">
+      <picture>
+        <source srcset="images/bioclear-pack-250g.webp" type="image/webp">
+        <img src="images/bioclear-pack-250g.jpg" alt="Gói BioClear 250g" loading="lazy" decoding="async">
+      </picture>
+      <div class="hero-price">
+        <p class="hero-price-anchor">Giá gốc: <s>180.000đ</s></p>
+        <p class="hero-price-value">90.000đ <span>/gói 250g · giá dùng thử</span></p>
+        <p class="hero-price-note">Miễn phí vận chuyển · Nhận hàng kiểm tra rồi mới trả tiền (COD)</p>
+      </div>
     </div>
-  </div>
-  <p class="hero-statement">Nước đục, đáy nhớt, bạt dơ &mdash; <span class="hl">BioClear làm sạch nước và đáy ao</span>.</p>
-  <p class="sub">Men vi sinh Bacillus 10<sup>9</sup> CFU/g. Giá dùng thử <strong>90.000đ/gói 250g</strong>, miễn phí vận chuyển, nhận hàng mới trả tiền.</p>
-  <div class="cta-row">
-    <a class="btn btn-primary" href="#dat-hang">Đặt hàng ngay &rarr;</a>
-    <a class="btn btn-call" href="tel:0949086952" data-event="contact">Gọi 0949 086 952</a>
-    <a class="btn btn-zalo" href="https://zalo.me/0949086952" target="_blank" rel="noopener" data-event="contact">Zalo</a>
-  </div>
-  <figure class="hero-img">
-    <img src="images/trang-trai-aerial.jpg" alt="Trại nuôi tôm ao lót bạt, quạt nước">
-    <span class="hero-tag">&#9679; Men vi sinh cho tôm &middot; 2026</span>
-    <span class="hero-trust">Miễn phí vận chuyển &middot; Nhận hàng mới trả tiền &middot; Gói 250g</span>
-    <span class="hero-inset"><img src="images/bioclear-pack-250g.jpg" alt="Gói BioClear 250g"></span>
-  </figure>
-</section>
-
-<!-- 2. VẤN ĐỀ -->
-<section id="van-de">
-  <p class="eyebrow">Vấn đề thường gặp</p>
-  <h2>Ao mình có đang gặp <span class="hl">4 dấu hiệu</span> này không?</h2>
-  <div class="cards">
-    <div class="card"><img src="images/ao-nuoc-duc.jpg" alt="Nước ao xanh đục, tảo dày" loading="lazy" decoding="async"><span class="card-num">01</span><h3>Nước đục, khó lên màu</h3><p>Nước đục, khó gây màu, tảo tàn lơ lửng.</p></div>
-    <div class="card"><img src="images/thiet-bi-bam-can.jpg" alt="Ống sục khí bám cặn bẩn dưới đáy ao" loading="lazy" decoding="async"><span class="card-num">02</span><h3>Đáy dơ, bùn đen, mùi hôi</h3><p>Chất thải tích tụ dưới đáy, bốc mùi khi xiphong.</p></div>
-    <div class="card"><img src="images/vang-bam-bo-bat.jpg" alt="Váng bọt bám bờ bạt ao nuôi" loading="lazy" decoding="async"><span class="card-num">03</span><h3>Bạt nhớt, váng bám</h3><p>Nhớt bám bạt bờ, dây oxy, nhá ăn.</p></div>
-    <div class="card dark"><img src="images/test-no2.jpg" alt="Test nước: NO2 cao, màu đỏ" loading="lazy" decoding="async"><span class="card-num">04</span><h3>NH3, H2S tăng, tôm stress</h3><p>Tôm ăn kém, nổi đầu, dễ sốc môi trường.</p></div>
-  </div>
-</section>
-
-<!-- 3. SẢN PHẨM -->
-<section id="san-pham">
-  <div class="section-head">
-    <div>
-      <p class="eyebrow">Sản phẩm</p>
-      <h2>Chọn đúng sản phẩm cho ao mình</h2>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#order-form" data-track="click-order">Đặt hàng ngay</a>
+      <button class="btn btn-outline" type="button" data-chat data-track="click-live-chat">Chat với tư vấn viên</button>
     </div>
-    <a class="btn btn-primary" href="#dat-hang">Đặt hàng ngay &rarr;</a>
+    <p class="hero-call">Hoặc gọi <a href="tel:0949086952" data-event="contact">0949 086 952</a> · <a href="https://zalo.me/0949086952" target="_blank" rel="noopener" data-event="contact">Chat Zalo</a></p>
   </div>
-  <div class="chooser-pills">
-    <a class="pill-link" href="#bioclear">Nước đục, đáy dơ &rarr; BioClear</a>
-    <a class="pill-link" href="#biocontrol">Nấm đồng tiền, tảo xanh &rarr; BioControl</a>
-    <a class="pill-link" href="#biodigest">Đường ruột yếu, phân trắng &rarr; BioDigest</a>
-    <a class="pill-link" href="#dat-hang">Cả ba &rarr; Tư vấn kết hợp</a>
-  </div>
-  <div class="products">
-    <article class="product-card" id="bioclear">
-      <img src="images/bioclear-pack-250g.jpg" alt="Gói BioClear 250g — men vi sinh làm sạch nước và đáy ao" loading="lazy" decoding="async">
-      <h3>BioClear</h3>
-      <p class="tagline">Làm sạch nước và đáy ao</p>
-      <p class="lead">Vi sinh phân giải chất hữu cơ, dọn nền ao từ nước tới đáy.</p>
-      <ul class="ticks">
-        <li>Phân giải chất hữu cơ trong nước và đáy ao</li>
-        <li>Làm sạch nước và đáy ao</li>
-        <li>Giảm nhớt bạt</li>
-        <li>Giảm tích tụ NH3, H2S</li>
-        <li>Cân bằng pH, hệ sinh thái ao</li>
-      </ul>
-      <div class="spec-chips">
-        <span>Bacillus spp. &gt; 1 x 10<sup>9</sup> CFU/g</span>
-        <span>Gói 250g</span>
-        <span>1 gói cho 3.000–5.000m³</span>
+</section>
+
+<!-- SECTION 02 — NHẬN DIỆN VẤN ĐỀ AO NUÔI -->
+<section class="section" id="van-de">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Nhận diện vấn đề</p>
+        <h2>Ao của bà con đang gặp tình trạng nào?</h2>
+        <p class="section-lead">Chọn một hoặc nhiều tình trạng bên dưới để xem hướng quản lý phù hợp. Không phải mọi tình trạng đều do thiếu vi sinh, và không phải tình trạng nào cũng xử lý được bằng một sản phẩm — bên em tư vấn theo đúng tình trạng ao nhà mình.</p>
       </div>
-      <p class="spec">Liều dùng: 1 gói 250g dùng cho 3.000–5.000m³ nước ao đang vận hành.</p>
-      <a class="card-cta" href="#order-form">Đặt BioClear &rarr;</a>
-    </article>
-    <article class="product-card" id="biocontrol">
-      <img src="images/biocontrol-250g.jpg" alt="Gói BioControl 250g — men vi sinh kiểm soát nấm đồng tiền" loading="lazy" decoding="async">
-      <h3>BioControl</h3>
-      <p class="tagline">Kiểm soát nấm đồng tiền, tảo xanh</p>
-      <p class="lead">Xử lý điểm: nấm, tảo và mầm bệnh trong ao.</p>
-      <ul class="ticks">
-        <li>Hỗ trợ kiểm soát nấm đồng tiền</li>
-        <li>Quản lý tảo xanh</li>
-        <li>Phân giải chất hữu cơ</li>
-        <li>Ổn định hệ vi sinh trong ao</li>
-      </ul>
-      <div class="spec-chips">
-        <span>Bacillus spp. 10<sup>9</sup> CFU/g</span>
-        <span>Gói 250g</span>
-        <span>1 gói cho 3.000–5.000m³</span>
+    </div>
+    <div class="problem-grid" role="group" aria-label="Chọn tình trạng ao">
+      <button class="problem-card" type="button" data-problem="nuoc-kho-on-dinh" aria-pressed="false">
+        <span class="problem-card-title">Nước ao khó ổn định</span>
+        <span class="problem-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="problem-card" type="button" data-problem="day-tich-tu" aria-pressed="false">
+        <span class="problem-card-title">Đáy ao tích tụ nhiều chất hữu cơ</span>
+        <span class="problem-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="problem-card" type="button" data-problem="bat-nhot-vang" aria-pressed="false">
+        <span class="problem-card-title">Bạt ao có nhớt, váng</span>
+        <span class="problem-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="problem-card" type="button" data-problem="nuoc-co-mui" aria-pressed="false">
+        <span class="problem-card-title">Nước ao có mùi khó chịu</span>
+        <span class="problem-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="problem-card" type="button" data-problem="quan-ly-vi-sinh" aria-pressed="false">
+        <span class="problem-card-title">Muốn tìm hiểu cách quản lý hệ vi sinh</span>
+        <span class="problem-check" aria-hidden="true">✓</span>
+      </button>
+    </div>
+    <div class="problem-detail" id="problem-detail">
+      <p class="problem-detail-empty">Chọn một hoặc nhiều tình trạng ở trên để xem hướng quản lý phù hợp.</p>
+    </div>
+    <button class="btn btn-primary" id="problem-cta" type="button">Tư vấn tình trạng ao của tôi</button>
+  </div>
+</section>
+
+
+<!-- SECTION 03 — GIẢI PHÁP CHÍNH: BIOCLEAR -->
+<section class="section" id="san-pham">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Giải pháp chính</p>
+        <h2>BioClear — giải pháp vi sinh hỗ trợ làm sạch nước và đáy ao</h2>
       </div>
-      <p class="spec">Liều dùng: 1 gói 250g dùng cho 3.000–5.000m&sup3; nước ao đang vận hành.</p>
-      <a class="card-cta" href="#order-form">Đặt BioControl &rarr;</a>
-    </article>
-    <article class="product-card" id="biodigest">
-      <img src="images/biodigest-pack-250g.jpg" alt="Gói BioDigest 250g — men vi sinh trộn thức ăn, đường ruột tôm" loading="lazy" decoding="async">
-      <h3>BioDigest</h3>
-      <p class="tagline">Đường ruột khỏe, tôm lớn nhanh</p>
-      <p class="lead">Vi sinh bổ sung vào thức ăn, hỗ trợ tiêu hóa và đường ruột cho tôm.</p>
-      <ul class="ticks">
-        <li>Trộn vào thức ăn, hỗ trợ tiêu hóa</li>
-        <li>Hỗ trợ phòng bệnh phân trắng (WFS)</li>
-        <li>Hỗ trợ đường ruột, giảm đứt khúc, phân lỏng</li>
-        <li>Dùng sau kháng sinh để phục hồi đường ruột</li>
-      </ul>
-      <div class="spec-chips">
-        <span>Bacillus spp. &gt; 1 x 10<sup>9</sup> CFU/g</span>
-        <span>Gói 250g</span>
-        <span>5g/kg thức ăn (phòng)</span>
+    </div>
+    <div class="bioclear-grid">
+      <div class="bubble bubble-lg">
+        <picture><source srcset="images/bioclear-pack-250g.webp" type="image/webp"><img src="images/bioclear-pack-250g.jpg" alt="Gói BioClear 250g — men vi sinh làm sạch nước và đáy ao" loading="lazy" decoding="async"></picture>
       </div>
-      <p class="spec">Liều dùng: trộn 5g/kg thức ăn để phòng; 10g/kg thức ăn khi hỗ trợ trị bệnh đường ruột.</p>
-      <a class="card-cta" href="#order-form">Đặt BioDigest &rarr;</a>
-    </article>
-  </div>
-</section>
-
-<!-- 4. VAI TRÒ KẾT HỢP -->
-<section id="giai-phap">
-  <p class="eyebrow">Giải pháp kết hợp</p>
-  <h2>Ba sản phẩm làm việc với nhau thế nào?</h2>
-  <ol class="steps">
-    <li><strong>BioClear dọn nền</strong> &mdash; nước và đáy ao sạch, nhớt bạt giảm.</li>
-    <li><strong>BioControl xử lý điểm</strong> &mdash; nấm đồng tiền, tảo xanh được kiểm soát.</li>
-    <li><strong>BioDigest chăm ruột</strong> &mdash; trộn thức ăn, đường ruột khỏe, tôm ăn mạnh, lớn nhanh.</li>
-    <li><strong>Ao ổn định</strong> &mdash; vi sinh có lợi chiếm chỗ, tôm khỏe từ môi trường.</li>
-  </ol>
-  <p>Có thể mua riêng từng sản phẩm, hoặc để lại thông tin để được tư vấn kết hợp theo ao nhà mình.</p>
-</section>
-
-<!-- 5. BẢNG KỸ THUẬT -->
-<section id="ky-thuat">
-  <p class="eyebrow">Thông số kỹ thuật</p>
-  <h2>Thành phần và thông số kỹ thuật</h2>
-  <div class="table-wrap">
-    <table>
-      <tr><th>Thành phần vi sinh</th><td>Bacillus spp.</td></tr>
-      <tr><th>Mật độ</th><td>&gt; 1 x 10<sup>9</sup> CFU/g</td></tr>
-      <tr><th>Quy cách</th><td>Gói 250g</td></tr>
-      <tr><th>Liều BioClear</th><td>1 gói 250g cho 3.000–5.000m&sup3; (ao đang vận hành)</td></tr>
-      <tr><th>Liều BioControl</th><td>1 gói 250g cho 3.000–5.000m&sup3; (ao đang vận hành)</td></tr>
-      <tr><th>Liều BioDigest (trộn thức ăn)</th><td>5g/kg thức ăn (phòng); 10g/kg thức ăn (hỗ trợ trị bệnh đường ruột)</td></tr>
-      <tr><th>Liều xử lý lần đầu (theo nhãn)</th><td>1 gói cho 1.000–1.500m&sup3;</td></tr>
-      <tr><th>Bảo quản</th><td>Nơi khô mát, tránh ánh nắng trực tiếp</td></tr>
-    </table>
-  </div>
-</section>
-
-<!-- 6. BẰNG CHỨNG / CÔNG TY -->
-<section id="cong-ty">
-  <p class="eyebrow">Minh bạch</p>
-  <h2>Sản phẩm thật, công ty thật</h2>
-  <p>Ảnh gói sản phẩm lấy từ poster chính hãng của BioGarden, in đúng 250g. Ảnh ao và tôm dưới đây là ảnh thật tại trại nuôi.</p>
-  <div class="photo-grid">
-    <img src="images/tom-thu-hoach.jpg" alt="Tôm thẻ chân trắng thu hoạch" loading="lazy" decoding="async">
-    <img src="images/trang-trai-aerial.jpg" alt="Trại nuôi tôm ao lót bạt, quạt nước" loading="lazy" decoding="async">
-    <img src="images/ao-tron-aerial.jpg" alt="Ao tròn nuôi tôm thâm canh" loading="lazy" decoding="async">
-    <img src="images/do-ph.jpg" alt="Đo pH nước ao" loading="lazy" decoding="async">
-  </div>
-  <div class="company-card">
-    <p><strong>Công ty TNHH Nông nghiệp Xanh Bờ Á Châu</strong><br>
-    Địa chỉ: 72 Đường A, Khu Tái Định Cư Long Sơn, Phường Long Bình, TP.HCM<br>
-    Hotline: <a href="tel:0949086952">0949 086 952</a></p>
-  </div>
-</section>
-
-<!-- 7. GIÁ + FORM ĐẶT HÀNG -->
-<section id="dat-hang">
-  <p class="eyebrow">Giá dùng thử</p>
-  <h2>Giá dùng thử</h2>
-  <div class="cards cols-3">
-    <div class="card price-card"><h3>BIOCLEAR</h3><p class="price">90.000đ<span>/gói 250g</span></p><p>Làm sạch nước và đáy ao</p></div>
-    <div class="card price-card"><h3>BIOCONTROL</h3><p class="price">90.000đ<span>/gói 250g</span></p><p>Kiểm soát nấm đồng tiền, tảo xanh</p></div>
-    <div class="card price-card"><h3>BIODIGEST</h3><p class="price">90.000đ<span>/gói 250g</span></p><p>Đường ruột khỏe, tôm lớn nhanh</p></div>
-  </div>
-  <div class="combo-strip">
-    <div><strong>Combo 3 gói &mdash; 270.000đ</strong><span>Đủ liều cho ao lớn, 1 lần ship</span></div>
-    <a class="btn" href="#order-form">Chọn 3 gói</a>
-  </div>
-  <p class="center">Tất cả đều miễn phí vận chuyển, nhận hàng kiểm tra rồi mới trả tiền.</p>
-
-  <div class="form-card">
-    <h2>Đặt hàng</h2>
-    <p class="form-sub">Để lại thông tin, bên em gọi tư vấn trong ngày.</p>
-    <form id="order-form" novalidate>
-      <label>Họ tên <span class="req">*</span>
-        <input type="text" name="name" required autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
-      </label>
-      <label>Số điện thoại <span class="req">*</span>
-        <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="Ví dụ: 0912345678">
-      </label>
-      <label>Tỉnh/thành
-        <select name="province">
-          <option value="">-- Chọn tỉnh/thành --</option>
-          <option>An Giang</option><option>Bạc Liêu</option><option>Bến Tre</option>
-          <option>Cà Mau</option><option>Cần Thơ</option><option>Đồng Tháp</option>
-          <option>Hậu Giang</option><option>Kiên Giang</option><option>Long An</option>
-          <option>Sóc Trăng</option><option>Tiền Giang</option><option>Trà Vinh</option>
-          <option>Vĩnh Long</option><option>TP.HCM</option><option>Khác</option>
-        </select>
-      </label>
-      <fieldset>
-        <legend>Sản phẩm quan tâm <span class="req">*</span></legend>
-        <label class="radio"><input type="radio" name="product" value="BIOCLEAR" required> BIOCLEAR — làm sạch nước và đáy ao</label>
-        <label class="radio"><input type="radio" name="product" value="BIOCONTROL"> BIOCONTROL — nấm đồng tiền, tảo xanh</label>
-        <label class="radio"><input type="radio" name="product" value="BIODIGEST"> BIODIGEST — đường ruột, phân trắng</label>
-        <label class="radio"><input type="radio" name="product" value="TU_VAN_KET_HOP"> Tư vấn kết hợp cả ba</label>
-      </fieldset>
-      <fieldset class="qty-field">
-        <legend>Số lượng dự kiến</legend>
-        <div class="qty-group">
-          <label class="qty"><input type="radio" name="quantity" value="1 gói"> 1 gói</label>
-          <label class="qty"><input type="radio" name="quantity" value="2 gói"> 2 gói</label>
-          <label class="qty"><input type="radio" name="quantity" value="3 gói"> 3 gói</label>
-          <label class="qty"><input type="radio" name="quantity" value="Trên 3 gói"> Trên 3 gói</label>
+      <div class="bioclear-copy">
+        <p class="lead">Vi sinh phân giải chất hữu cơ, dọn nền ao từ nước tới đáy.</p>
+        <ul class="ticks">
+          <li>Phân giải chất hữu cơ trong nước và đáy ao</li>
+          <li>Làm sạch nước và đáy ao</li>
+          <li>Giảm nhớt bạt</li>
+          <li>Giảm tích tụ NH3, H2S</li>
+          <li>Cân bằng pH, hệ sinh thái ao</li>
+        </ul>
+        <div class="info-cards">
+          <div class="info-card">
+            <p class="info-label">Thành phần</p>
+            <p class="info-value">Bacillus spp.</p>
+            <p class="info-note">Vi sinh vật có lợi, hỗ trợ phân giải chất hữu cơ trong nước và nền đáy ao.</p>
+          </div>
+          <div class="info-card">
+            <p class="info-label">Mật độ vi sinh</p>
+            <p class="info-value">&gt; 1 x 10<sup>9</sup> CFU/g</p>
+            <p class="info-note">Mật độ theo tài liệu sản phẩm của nhà sản xuất.</p>
+          </div>
+          <div class="info-card">
+            <p class="info-label">Quy cách</p>
+            <p class="info-value">Gói 250g</p>
+            <p class="info-note">Dùng cho ao đang vận hành, liều theo diện tích và tình trạng ao.</p>
+          </div>
         </div>
-      </fieldset>
-      <label>Ghi chú tình trạng ao (không bắt buộc)
-        <textarea name="notes" rows="3" placeholder="Ví dụ: ao 2.000m², tôm 30 ngày tuổi, bạt đang nhớt"></textarea>
-      </label>
-      <p class="form-error" id="form-error" hidden></p>
-      <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Đặt hàng &mdash; Nhận hàng mới trả tiền</button>
-      <p class="fineprint">Thông tin chỉ dùng để gọi tư vấn và giao hàng. Không bắt chuyển tiền trước.</p>
-    </form>
+        <div class="usage">
+          <p><strong>Liều dùng:</strong> 1 gói 250g cho 3.000–5.000m³ nước ao đang vận hành (theo poster nhà sản xuất). Xử lý lần đầu: 1 gói cho 1.000–1.500m³ (theo nhãn).</p>
+          <p><strong>Cách dùng:</strong> sử dụng theo hướng dẫn trên bao bì; liều cụ thể tư vấn theo diện tích và tình trạng ao nhà mình.</p>
+        </div>
+        <p class="frame-price">90.000đ <span>/gói 250g · giá dùng thử (giá gốc 180.000đ)</span></p>
+        <a class="btn btn-primary" href="#order-form" data-product="BioClear" data-track="click-order click-product-bioclear">Đặt BioClear – 90.000đ/gói</a>
+      </div>
+    </div>
+    <div class="tech-wrap">
+      <h3>Thành phần và thông số kỹ thuật</h3>
+      <table class="tech">
+        <tr><th>Thành phần vi sinh</th><td>Bacillus spp.</td></tr>
+        <tr><th>Mật độ</th><td>&gt; 1 x 10<sup>9</sup> CFU/g</td></tr>
+        <tr><th>Quy cách</th><td>Gói 250g</td></tr>
+        <tr><th>Liều BioClear</th><td>1 gói 250g cho 3.000–5.000m³ (ao đang vận hành)</td></tr>
+        <tr><th>Liều BioControl</th><td>1 gói 250g cho 3.000–5.000m³ (ao đang vận hành)</td></tr>
+        <tr><th>Liều xử lý lần đầu (theo nhãn)</th><td>1 gói cho 1.000–1.500m³</td></tr>
+        <tr><th>Bảo quản</th><td>Nơi khô mát, tránh ánh nắng trực tiếp</td></tr>
+      </table>
+    </div>
   </div>
 </section>
 
-<!-- 8. FAQ -->
-<section id="faq">
-  <p class="eyebrow">Giải đáp</p>
-  <h2>Câu hỏi thường gặp</h2>
-  <details>
-    <summary>Có trị được nấm đồng tiền không?</summary>
-    <p>BioControl hỗ trợ kiểm soát nấm đồng tiền. Hiệu quả tùy mức độ ao bám nặng hay nhẹ. Để lại số điện thoại, bên em hỏi diện tích ao rồi tư vấn liều dùng cho đúng ao nhà mình, không hứa khỏi 100% khi chưa thấy ao.</p>
-  </details>
-  <details>
-    <summary>Ao bị tảo xanh, dùng được không?</summary>
-    <p>Được. BioControl hỗ trợ kiểm soát tảo. Ao tảo xanh nặng cần xử lý theo liều tư vấn, không dùng 1 gói cho mọi ao.</p>
-  </details>
-  <details>
-    <summary>1 gói BioControl dùng cho bao nhiêu m&sup3;?</summary>
-    <p>1 gói 250g dùng cho 3.000–5.000m&sup3; nước ao đang vận hành. Ao mình rộng bao nhiêu m&sup2;, sâu bao nhiêu, cứ để lại số, bên em tính liều cho đúng.</p>
-  </details>
-  <details>
-    <summary>BioDigest trộn vào thức ăn thế nào?</summary>
-    <p>Trộn đều 5g/kg thức ăn để phòng bệnh đường ruột, cho ăn liên tục 5–7 ngày. Khi tôm bị phân trắng, phân lỏng hay đứt khúc thì trộn 10g/kg thức ăn. Sau khi dùng kháng sinh hoặc thời tiết thay đổi thì trộn 5g/kg trong 3–5 ngày để phục hồi đường ruột.</p>
-  </details>
-  <details>
-    <summary>Mua hàng thế nào, có cần chuyển tiền trước không?</summary>
-    <p>Không cần. Để lại số điện thoại, bên em gọi tư vấn trong ngày rồi giao hàng. Nhận hàng, kiểm tra rồi mới trả tiền (COD), miễn phí vận chuyển.</p>
-  </details>
-  <details>
-    <summary>Liều BioClear là bao nhiêu?</summary>
-    <p>1 gói 250g dùng cho 3.000–5.000m&sup3; nước ao đang vận hành. Khi gọi tư vấn, bên em sẽ tính liều theo diện tích ao và tình trạng ao nhà mình.</p>
-  </details>
+
+
+<!-- SECTION 04 — BIOCONTROL: SẢN PHẨM BỔ TRỢ -->
+<section class="section section-alt" id="biocontrol">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Sản phẩm bổ trợ</p>
+        <h2>Khi cần giải pháp bổ trợ, tìm hiểu thêm BioControl</h2>
+      </div>
+    </div>
+    <div class="biocontrol-card">
+      <div class="bubble bubble-sm">
+        <picture><source srcset="images/biocontrol-250g.webp" type="image/webp"><img src="images/biocontrol-250g.jpg" alt="Gói BioControl 250g — men vi sinh kiểm soát nấm đồng tiền" loading="lazy" decoding="async"></picture>
+      </div>
+      <div class="biocontrol-copy">
+        <p class="lead">Xử lý điểm: nấm, tảo và mầm bệnh trong ao — dùng bổ trợ bên cạnh BioClear khi ao cần.</p>
+        <ul class="ticks">
+          <li>Hỗ trợ kiểm soát nấm đồng tiền</li>
+          <li>Quản lý tảo xanh</li>
+          <li>Phân giải chất hữu cơ</li>
+          <li>Ổn định hệ vi sinh trong ao</li>
+        </ul>
+        <div class="spec-chips">
+          <span>Bacillus spp. 10<sup>9</sup> CFU/g</span>
+          <span>Gói 250g</span>
+          <span>1 gói cho 3.000–5.000m³</span>
+        </div>
+        <p class="spec">Liều dùng: 1 gói 250g dùng cho 3.000–5.000m³ nước ao đang vận hành. Nên tìm hiểu khi ao có nấm đồng tiền, tảo xanh, hoặc cần giải pháp bổ trợ bên cạnh BioClear.</p>
+        <p class="frame-price">90.000đ <span>/gói 250g · giá dùng thử (giá gốc 180.000đ)</span></p>
+        <a class="btn btn-primary" href="#order-form" data-product="BioControl" data-track="click-order click-product-biocontrol">Tìm hiểu BioControl</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<footer>
-  <div class="foot-inner">
-    <p class="foot-logo">BIOGARDEN</p>
-    <nav class="foot-links">
-      <a href="#bioclear">BioClear</a>
-      <a href="#biocontrol">BioControl</a>
-      <a href="#biodigest">BioDigest</a>
-      <a href="#dat-hang">Đặt hàng</a>
-      <a href="#faq">Câu hỏi thường gặp</a>
-    </nav>
-    <p class="foot-trust">Miễn phí vận chuyển &bull; Nhận hàng mới trả tiền &bull; Gói 250g</p>
-    <p><strong>Công ty TNHH Nông nghiệp Xanh Bờ Á Châu</strong><br>
-    Địa chỉ: 72 Đường A, Khu Tái Định Cư Long Sơn, Phường Long Bình, TP.HCM<br>
-    Hotline: <a href="tel:0949086952" data-event="contact">0949 086 952</a></p>
-    <p class="fineprint">Chính sách bảo mật: thông tin khách hàng chỉ dùng để tư vấn và giao hàng, không chia sẻ cho bên thứ ba.</p>
-    <p class="fineprint">&copy; 2026 BioGarden</p>
+<!-- SECTION 05 — NEO GIÁ VÀ CHƯƠNG TRÌNH DÙNG THỬ -->
+<section class="section" id="gia">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Giá dùng thử</p>
+        <h2>Bắt đầu tìm hiểu BioClear với giá dùng thử 90.000đ/gói</h2>
+        <p class="section-lead">Tất cả đều miễn phí vận chuyển, nhận hàng kiểm tra rồi mới trả tiền (COD).</p>
+      </div>
+    </div>
+    <div class="price-grid">
+      <article class="price-card">
+        <p class="price-eyebrow">Mua riêng</p>
+        <h3>BioClear</h3>
+        <p class="price-desc">Làm sạch nước và đáy ao</p>
+        <p class="price-anchor">Giá gốc: <s>180.000đ</s></p>
+        <p class="price-value">90.000đ <span>/gói 250g · giá dùng thử</span></p>
+        <a class="btn btn-primary" href="#order-form" data-product="BioClear" data-track="click-order click-product-bioclear">Đặt BioClear</a>
+      </article>
+      <article class="price-card">
+        <p class="price-eyebrow">Mua riêng</p>
+        <h3>BioControl</h3>
+        <p class="price-desc">Nấm đồng tiền, tảo xanh</p>
+        <p class="price-anchor">Giá gốc: <s>180.000đ</s></p>
+        <p class="price-value">90.000đ <span>/gói 250g · giá dùng thử</span></p>
+        <a class="btn btn-primary" href="#order-form" data-product="BioControl" data-track="click-order click-product-biocontrol">Đặt BioControl</a>
+      </article>
+      <article class="price-card price-card--combo">
+        <p class="price-eyebrow">Combo hai sản phẩm</p>
+        <h3>BioClear + BioControl</h3>
+        <p class="price-desc">1 gói BioClear + 1 gói BioControl</p>
+        <p class="price-anchor">Giá gốc: <s>360.000đ</s></p>
+        <p class="price-value">180.000đ <span>/2 gói · giá dùng thử</span></p>
+        <p class="price-note">Mua cả hai để xử lý nước, đáy và nấm cùng lúc — 180.000đ cho 2 gói, miễn ship, COD.</p>
+        <a class="btn btn-primary" href="#order-form" data-product="Combo BioClear + BioControl" data-track="click-order">Chọn combo</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06 — FAQ -->
+<section class="section section-alt" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">FAQ · Giải quyết phản đối</p>
+        <h2>Câu hỏi thường gặp</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>BioClear có công dụng gì?</summary>
+        <p>BioClear là men vi sinh hỗ trợ làm sạch nước và đáy ao: phân giải chất hữu cơ, giảm nhớt bạt, giảm tích tụ NH3, H2S và cân bằng pH, hệ sinh thái ao.</p>
+      </details>
+      <details>
+        <summary>Sản phẩm có thành phần và mật độ vi sinh như thế nào?</summary>
+        <p>Thành phần chính: vi sinh vật có lợi Bacillus spp. Mật độ: trên 1 x 10<sup>9</sup> CFU/g. Quy cách: gói 250g.</p>
+      </details>
+      <details>
+        <summary>Liều lượng sử dụng ra sao?</summary>
+        <p>1 gói 250g dùng cho 3.000–5.000m³ nước ao đang vận hành. Xử lý lần đầu: 1 gói cho 1.000–1.500m³ (theo nhãn). Ao nhà mình rộng bao nhiêu, để lại số để bên em tính liều cho đúng.</p>
+      </details>
+      <details>
+        <summary>Có thể sử dụng khi ao đang nuôi tôm không?</summary>
+        <p>Được. BioClear dùng cho ao đang vận hành, tức ao đang nuôi tôm. Liều dùng theo diện tích và tình trạng ao nhà mình.</p>
+      </details>
+      <details>
+        <summary>Nên sử dụng vào thời điểm nào?</summary>
+        <p>Nên dùng đều đặn, định kỳ — đừng chờ đến lúc ao xấu mới dùng. Liều và lịch dùng cụ thể tùy theo diện tích và tình trạng ao, để lại số điện thoại, bên em gọi lại chốt lịch dùng đúng cho ao nhà mình.</p>
+      </details>
+      <details>
+        <summary>Có thể dùng chung với các sản phẩm xử lý nước khác không?</summary>
+        <p>Đừng tự trộn chung với hóa chất hay sản phẩm xử lý nước khác — có thứ kỵ nhau, trộn sai là mất tác dụng. Để lại số điện thoại, bên em tư vấn trước khi bà con dùng chung.</p>
+      </details>
+      <details>
+        <summary>Mua một gói có được tư vấn không?</summary>
+        <p>Được. Mua 1 gói hay nhiều gói đều được tư vấn liều dùng theo ao nhà mình. Bên em gọi tư vấn trong ngày.</p>
+      </details>
+      <details>
+        <summary>Giá sản phẩm bao nhiêu?</summary>
+        <p>90.000đ/gói 250g, cho cả BioClear và BioControl. Combo 1 BioClear + 1 BioControl là 180.000đ.</p>
+      </details>
+      <details>
+        <summary>Có miễn phí vận chuyển không?</summary>
+        <p>Có. Miễn phí vận chuyển cho mọi đơn, nhận hàng kiểm tra rồi mới trả tiền.</p>
+      </details>
+      <details>
+        <summary>Thanh toán COD như thế nào?</summary>
+        <p>Không cần chuyển tiền trước. Nhận hàng, kiểm tra rồi mới trả tiền cho shipper (COD).</p>
+      </details>
+      <details>
+        <summary>Làm thế nào để liên hệ tư vấn?</summary>
+        <p>Gọi 0949 086 952, chat Zalo, bấm nút Chat trên trang, hoặc để lại thông tin trong form — bên em gọi lại trong ngày.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 07 — FORM ĐẶT HÀNG -->
+<section class="section" id="dat-hang">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Đặt hàng</p>
+        <h2>Đặt hàng BioGarden — nhận tư vấn khi cần</h2>
+        <p class="section-lead">Để lại thông tin, bên em gọi tư vấn trong ngày.</p>
+      </div>
+    </div>
+    <div class="form-card">
+      <form id="order-form" novalidate>
+        <div class="field">
+          <label for="f-contact">Họ tên và số điện thoại <span class="req">*</span></label>
+          <input id="f-contact" name="contact" type="text" placeholder="Ví dụ: Nguyễn Văn A 0912345678" autocomplete="name" required>
+          <p class="field-hint">Nhập tên và số điện thoại vào 1 dòng — ví dụ: Nguyễn Văn A 0912345678. Ghi thêm tỉnh, địa chỉ sau số điện thoại cũng được.</p>
+          <p class="contact-preview" id="contact-preview" hidden></p>
+        </div>
+        <button class="address-toggle" id="address-toggle" type="button" aria-expanded="false">＋ Thêm tỉnh/thành và địa chỉ nhận hàng (không bắt buộc)</button>
+        <div id="address-fields" hidden>
+          <div class="field">
+            <label for="f-province">Tỉnh/thành</label>
+            <input id="f-province" name="province" type="text" placeholder="Ví dụ: Cà Mau" autocomplete="address-level1">
+          </div>
+          <div class="field">
+            <label for="f-address">Địa chỉ nhận hàng</label>
+            <input id="f-address" name="address" type="text" placeholder="Số nhà, đường, xã/phường…" autocomplete="street-address">
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">Sản phẩm — gói 250g, 90.000đ/gói, miễn ship, COD <span class="req">*</span></span>
+          <div class="stepper-list" id="stepper-list">
+            <div class="stepper-row">
+              <div class="stepper-info">
+                <span class="stepper-name">BioClear</span>
+                <span class="stepper-sub">Làm sạch nước và đáy ao · 90.000đ/gói</span>
+              </div>
+              <div class="stepper-controls">
+                <button type="button" class="stepper-btn" data-stepper="BioClear" data-step="-1" aria-label="Giảm số lượng BioClear">−</button>
+                <input class="stepper-qty" id="qty-bioclear" type="text" inputmode="numeric" value="0" readonly aria-label="Số lượng BioClear">
+                <button type="button" class="stepper-btn" data-stepper="BioClear" data-step="1" aria-label="Tăng số lượng BioClear">+</button>
+              </div>
+            </div>
+            <div class="stepper-row">
+              <div class="stepper-info">
+                <span class="stepper-name">BioControl</span>
+                <span class="stepper-sub">Nấm đồng tiền, tảo xanh · 90.000đ/gói</span>
+              </div>
+              <div class="stepper-controls">
+                <button type="button" class="stepper-btn" data-stepper="BioControl" data-step="-1" aria-label="Giảm số lượng BioControl">−</button>
+                <input class="stepper-qty" id="qty-biocontrol" type="text" inputmode="numeric" value="0" readonly aria-label="Số lượng BioControl">
+                <button type="button" class="stepper-btn" data-stepper="BioControl" data-step="1" aria-label="Tăng số lượng BioControl">+</button>
+              </div>
+            </div>
+          </div>
+          <label class="consult-only"><input type="checkbox" id="f-consult" name="consult"> Tôi chỉ cần tư vấn, chưa đặt hàng</label>
+        </div>
+        <input type="hidden" id="f-notes" name="notes">
+        <p class="order-total" id="order-total">Tổng COD: 0đ — bấm + để chọn số lượng, hoặc tick "Tôi chỉ cần tư vấn".</p>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" id="submit-btn" type="submit">Xác nhận đặt hàng</button>
+        <p class="form-note">Thông tin của anh/chị chỉ dùng để giao hàng và tư vấn. Không cần chuyển tiền trước — nhận hàng kiểm tra rồi mới trả tiền.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-head">Mỗi gói, cho một ao <em>khỏe hơn</em>.</p>
+    <div class="foot-grid">
+      <div>
+        <p class="foot-title">BioGarden</p>
+        <p>Men vi sinh thủy sản — BIOGARDEN BY ASIA</p>
+        <p>Địa chỉ: 72 Đường A, Khu Tái Định Cư Long Sơn, Phường Long Bình, TP.HCM</p>
+      </div>
+      <div>
+        <p class="foot-title">Liên hệ</p>
+        <p><a href="tel:0949086952" data-event="contact">Gọi 0949 086 952</a></p>
+        <p><a href="https://zalo.me/0949086952" target="_blank" rel="noopener" data-event="contact">Chat Zalo</a></p>
+        <p><a href="#order-form">Đặt hàng</a></p>
+      </div>
+      <div>
+        <p class="foot-title">Sản phẩm</p>
+        <p><a href="#san-pham">BioClear</a></p>
+        <p><a href="#biocontrol">BioControl</a></p>
+        <p><a href="#faq">Câu hỏi thường gặp</a></p>
+      </div>
+    </div>
+    <p class="foot-trust">Giá dùng thử 90.000đ/gói (giá gốc 180.000đ) · Gói 250g · Bacillus spp. &gt; 1 x 10<sup>9</sup> CFU/g · Miễn phí vận chuyển · Nhận hàng mới trả tiền (COD)</p>
+    <p class="foot-word" aria-hidden="true">BIOGARDEN</p>
   </div>
 </footer>
 
-<!-- Nút đặt hàng nổi (mobile) -->
-<nav class="sticky-bar">
-  <a href="#dat-hang">Đặt hàng ngay &rarr;</a>
-</nav>
+<!-- Thanh CTA cố định (mobile) -->
+<div class="sticky-bar" id="sticky-bar">
+  <div class="sticky-price"><strong>90.000đ</strong><span><s>180.000đ</s> /gói · Miễn phí vận chuyển</span></div>
+  <a class="btn btn-primary" href="#order-form" data-track="click-order">Đặt hàng</a>
+  <button class="btn btn-chat" type="button" data-chat data-track="click-live-chat">Chat</button>
+</div>
 
-<!-- Popup cảm ơn -->
+<!-- Nút Zalo nổi — luôn hiện ngoài giao diện, bấm là mở Zalo -->
+<a class="zalo-fab" href="https://zalo.me/0949086952" target="_blank" rel="noopener" data-event="contact" aria-label="Chat Zalo với tư vấn viên">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span>Zalo</span>
+</a>
+
+<!-- Popup cảm ơn (hiện mã đơn) -->
 <div class="popup-overlay" id="thankyou" hidden>
-  <div class="popup">
-    <h3>Đã nhận thông tin!</h3>
-    <p>Bên em sẽ gọi tư vấn trong ngày. Cần gấp, gọi <a href="tel:0949086952" data-event="contact">0949 086 952</a>.</p>
-    <button class="btn btn-primary" id="thankyou-close">Đóng</button>
+  <div class="popup" role="dialog" aria-modal="true" aria-labelledby="thankyou-title">
+    <h3 id="thankyou-title">Đã nhận đơn hàng!</h3>
+    <p>Mã đơn hàng của anh/chị là <strong id="thankyou-order-code">—</strong>.</p>
+    <p>Nhân viên sẽ liên hệ xác nhận trong ngày. Cảm ơn anh/chị đã tin dùng BioGarden.</p>
+    <button class="btn btn-call" id="thankyou-close" type="button">Đóng</button>
   </div>
+</div>
+
+<!-- Panel chat dự phòng (chỉ hiện khi chưa có mã widget tawk.to thật) -->
+<div class="popup-overlay" id="chat-panel" hidden>
+  <div class="popup chat-popup" role="dialog" aria-modal="true" aria-labelledby="chat-panel-title">
+    <h3 id="chat-panel-title">Chat với tư vấn viên</h3>
+    <p class="chat-greeting">Chào bà con! Ao mình đang gặp vấn đề gì? BIOGARDEN sẵn sàng hỗ trợ tư vấn sản phẩm phù hợp.</p>
+    <p class="chat-note">Chat Zalo là nhanh nhất — bấm nút bên dưới, bên em trả lời trong ngày.</p>
+    <div class="chat-actions">
+      <a class="btn btn-zalo" href="https://zalo.me/0949086952" target="_blank" rel="noopener" data-event="contact">Chat Zalo</a>
+      <a class="btn btn-call" href="tel:0949086952" data-event="contact">Gọi 0949 086 952</a>
+    </div>
+    <p class="chat-note">Hoặc chọn chủ đề, bên em gọi lại tư vấn:</p>
+    <div class="chat-topics">
+      <button type="button" data-chat-topic="Tôi muốn hỏi về BIOCLEAR.">Tôi muốn hỏi về BIOCLEAR</button>
+      <button type="button" data-chat-topic="Tôi muốn hỏi về BIOCONTROL.">Tôi muốn hỏi về BIOCONTROL</button>
+      <button type="button" data-chat-topic="Tôi cần tư vấn tình trạng ao.">Tôi cần tư vấn tình trạng ao</button>
+      <button type="button" data-chat-topic="Tôi muốn biết liều lượng sử dụng.">Tôi muốn biết liều lượng sử dụng</button>
+      <button type="button" data-chat-topic="Tôi muốn đặt hàng.">Tôi muốn đặt hàng</button>
+    </div>
+    <button class="btn btn-call" id="chat-panel-close" type="button">Đóng</button>
+  </div>
+</div>
+
+<!-- Phóng to ảnh (gallery) -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Đóng">×</button>
+  <figure>
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
 </div>
 
 <script src="app.js"></script>
