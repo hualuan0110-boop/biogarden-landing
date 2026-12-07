@@ -40,7 +40,13 @@ var UTM = {};
   });
 })();
 
-/* ---------- TikTok Pixel — chỉ tải khi có ID thật ---------- */
+/* ---------- TikTok Pixel — chỉ tải khi có ID thật ----------
+   Dùng đúng code gốc của TikTok, không sửa. LỖI CŨ (2026-12-07): hàm
+   ttq.instance bản trước gọi đệ quy chính nó (ttq.instance(e)) nên khi
+   events.js của TikTok khởi tạo và gọi instance(pixelCode) thì tràn stack
+   (Uncaught RangeError: Maximum call stack size exceeded), Pixel chết
+   ngay lúc tải, không gửi được sự kiện nào. Bản gốc đọc instance từ
+   ttq._i (do ttq.load tạo ra) và ttq.load phải tạo sẵn ttq._i/_t/_o. */
 function ttqTrack(event, data) {
   if (window.ttq && typeof window.ttq.track === 'function') {
     try { window.ttq.track(event, data || {}); } catch (e) { /* bỏ qua */ }
@@ -53,25 +59,33 @@ function ttqTrack(event, data) {
     w.TiktokAnalyticsObject = t;
     var ttq = w[t] = w[t] || [];
     ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"];
-    ttq.setAndDefer = function (o, m) {
-      o[m] = function () { o.push([m].concat(Array.prototype.slice.call(arguments, 0))); };
+    ttq.setAndDefer = function (t, e) {
+      t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); };
     };
     for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
-    ttq.instance = function (e) {
-      for (var n = ttq.methods.length, o = 0; o < n; o++) ttq.setAndDefer(ttq.instance(e), ttq.methods[o]);
-      return ttq.instance(e);
+    ttq.instance = function (t) {
+      for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+      return e;
     };
-    ttq.load = function (e) {
-      var n = "https://analytics.tiktok.com/i18n/pixel/events.js";
-      n = n + "?sdkid=" + e + "&lib=" + t;
+    ttq.load = function (e, n) {
+      var i = "https://analytics.tiktok.com/i18n/pixel/events.js";
+      ttq._i = ttq._i || {};
+      ttq._i[e] = [];
+      ttq._i[e]._u = i;
+      ttq._t = ttq._t || {};
+      ttq._t[e] = +new Date;
+      ttq._o = ttq._o || {};
+      ttq._o[e] = n || {};
       var o = d.createElement("script");
-      o.type = "text/javascript"; o.async = !0; o.src = n;
+      o.type = "text/javascript";
+      o.async = !0;
+      o.src = i + "?sdkid=" + e + "&lib=" + t;
       var a = d.getElementsByTagName("script")[0];
       a.parentNode.insertBefore(o, a);
     };
+    ttq.load(id);
+    ttq.page();
   }(window, document, 'ttq');
-  window.ttq.load(id);
-  window.ttq.page();
   ttqTrack('ViewContent', { content_name: 'BioClear' });
 })();
 
@@ -265,6 +279,16 @@ function matchProvinceStart(text) {
   }
   return null;
 }
+/* Cắt tên tỉnh ở cuối chuỗi (so khớp không dấu), trả về phần còn lại làm địa chỉ.
+   normalizeVN giữ nguyên độ dài chuỗi đã chuẩn hóa khoảng trắng, nên vị trí
+   trong chuỗi đã chuẩn hóa khớp với chuỗi gốc. */
+function stripProvinceEnd(text, provinceName) {
+  var n = normalizeVN(text);
+  var pn = normalizeVN(provinceName);
+  if (n === pn) return '';
+  if (n.slice(-pn.length - 1) === ' ' + pn) return text.slice(0, n.length - pn.length - 1).trim();
+  return text;
+}
 function splitProvinceAddress(tail) {
   var out = { province: '', address: '' };
   if (!tail) return out;
@@ -273,15 +297,18 @@ function splitProvinceAddress(tail) {
     var left = tail.slice(0, comma).trim();
     var right = tail.slice(comma + 1).trim();
     var prov = matchProvinceExact(left);
-    if (prov) { out.province = prov; out.address = right; }
-    else if (left) { out.address = tail; }
-    else { out.address = right; }
+    if (prov) { out.province = prov; out.address = right; return out; }
+    var provR = matchProvinceExact(right);
+    if (provR) { out.province = provR; out.address = left; return out; }
+    var endR = matchProvinceEnd(right);
+    if (endR) { out.province = endR; out.address = (left ? left + ', ' : '') + stripProvinceEnd(right, endR); return out; }
+    out.address = tail;
     return out;
   }
   var start = matchProvinceStart(tail);
   if (start) { out.province = start.name; out.address = start.rest; return out; }
   var end = matchProvinceEnd(tail);
-  if (end) { out.province = end; return out; }
+  if (end) { out.province = end; out.address = stripProvinceEnd(tail, end); return out; }
   out.address = tail;
   return out;
 }
@@ -304,9 +331,13 @@ function parseContact(line) {
     var left = comma === -1 ? after : after.slice(0, comma).trim();
     var right = comma === -1 ? '' : after.slice(comma + 1).trim();
     var endProv = matchProvinceEnd(left);
-    if (endProv) { result.province = endProv; left = left.slice(0, left.length - endProv.length).trim(); }
+    if (endProv) { result.province = endProv; left = stripProvinceEnd(left, endProv); }
     result.name = left;
-    result.address = right;
+    if (right) {
+      var rp = splitProvinceAddress(right);
+      if (!result.province) result.province = rp.province;
+      result.address = rp.address;
+    }
   }
   return result;
 }
@@ -491,6 +522,16 @@ form.addEventListener('submit', function (ev) {
 
   if (!currentOrderCode) currentOrderCode = makeOrderCode();
   var o = calcOrder();
+  /* Từng sản phẩm 1 dòng trên Sheet: gửi kèm danh sách items để Apps Script
+     ghi mỗi sản phẩm thành 1 dòng (cùng mã đơn). Giữ lại product/quantity/
+     total gộp để tương thích bản Apps Script cũ và email thông báo. */
+  var items = [];
+  if (o.kind === 'normal') {
+    ['BioClear', 'BioControl', 'BioConvert'].forEach(function (p) {
+      var q = getQty(p);
+      if (q > 0) items.push({ product: p, quantity: q, unitPrice: PRICE_PER_PACK });
+    });
+  }
   var payload = {
     orderCode: currentOrderCode,
     name: name,
@@ -498,6 +539,7 @@ form.addEventListener('submit', function (ev) {
     province: form.province.value.trim(),
     address: form.address.value.trim(),
     product: o.product,
+    items: items,
     quantity: o.quantity,
     unitPrice: o.unit,
     shipping: 0,
