@@ -13,7 +13,7 @@
  *     điện + chọn chủ đề tư vấn), không phải nút chat giả.
  */
 var CONFIG = {
-  APPS_SCRIPT_URL: 'TODO_DAT_URL_WEB_APP_O_DAY',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwIz6JCmqRxK_kouish6wnAkuh8P7nNOhwvVYJaAg3csPdx0TaT5iPHq6FNoeVCdZpx4g/exec',
   TIKTOK_PIXEL_ID: 'DCAVOJRC77U6K0A47Q8G',
   TAWK_PROPERTY_ID: ''
 };
